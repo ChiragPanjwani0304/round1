@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>My Feedback - JForce Feedback</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+    <link rel="stylesheet" th:href="@{/css/forms.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <span class="brand">JForce Feedback</span>
+    <div class="nav-links">
+        <span>Welcome, <strong sec:authentication="name"></strong></span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Log Out</button>
+        </form>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-title">My Feedback</div>
+
+    <!-- Add Feedback -->
+    <div class="card">
+        <div style="font-size: 16px; font-weight: bold; margin-bottom: 14px; color: #1e3a5f;">Add Feedback</div>
+        <form th:action="@{/feedback/add}" method="post">
+            <div class="form-group">
+                <label for="content">Your Feedback</label>
+                <textarea id="content" name="content" class="form-control" placeholder="Write your feedback here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+
+    <!-- Previous Feedback -->
+    <div style="font-size: 16px; font-weight: bold; margin-bottom: 12px; color: #1e3a5f;">Previously Submitted Feedback</div>
+
+    <div th:if="${#lists.isEmpty(feedbackList)}" class="empty-state">
+        You haven't submitted any feedback yet.
+    </div>
+
+    <div th:each="fb : ${feedbackList}" class="feedback-item">
+        <div class="feedback-meta" th:text="${fb.submittedDate}"></div>
+        <div class="feedback-content" th:text="${fb.content}"></div>
+        <a th:href="@{/feedback/edit/{id}(id=${fb.id})}" class="btn btn-secondary btn-sm">Edit</a>
+    </div>
+</div>
+
+</body>
+</html>

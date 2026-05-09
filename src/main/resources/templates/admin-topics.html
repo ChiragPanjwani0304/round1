@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Manage Topics - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+    <link rel="stylesheet" th:href="@{/css/forms.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <span class="brand">JForce Feedback — Admin</span>
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/topics}" style="color: #ffffff;">Manage Topics</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Log Out</button>
+        </form>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-title">Manage Feedback Topics</div>
+
+    <!-- Add Topic -->
+    <div class="card">
+        <div style="font-size: 15px; font-weight: bold; margin-bottom: 12px;">Add New Topic</div>
+        <form th:action="@{/admin/topics/add}" method="post">
+            <div class="topic-add-row">
+                <input type="text" name="name" class="form-control" placeholder="Topic name" required/>
+                <button type="submit" class="btn btn-primary">Add Topic</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Topic List -->
+    <div th:if="${#lists.isEmpty(topics)}" class="empty-state">
+        No topics defined yet.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(topics)}" class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Topic Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="topic : ${topics}">
+                <td th:text="${topic.id}"></td>
+                <td th:text="${topic.name}"></td>
+                <td>
+                    <form th:action="@{/admin/topics/delete/{id}(id=${topic.id})}" method="post"
+                          onsubmit="return confirm('Delete this topic? Existing feedback will lose their topic tag.')">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

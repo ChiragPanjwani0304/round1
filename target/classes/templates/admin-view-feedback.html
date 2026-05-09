@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>View Feedback - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+    <link rel="stylesheet" th:href="@{/css/forms.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <span class="brand">JForce Feedback — Admin</span>
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Log Out</button>
+        </form>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-title">View Feedback</div>
+
+    <div class="card">
+        <div class="detail-label">ID</div>
+        <div class="detail-value" th:text="${feedback.id}"></div>
+
+        <div class="detail-label">Submitted By</div>
+        <div class="detail-value" th:text="${feedback.user.username}"></div>
+
+        <div class="detail-label">Date</div>
+        <div class="detail-value" th:text="${feedback.submittedDate}"></div>
+
+        <div class="detail-label">Feedback</div>
+        <div class="detail-value" th:text="${feedback.content}" style="white-space: pre-wrap;"></div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <a th:href="@{/admin/feedback/edit/{id}(id=${feedback.id})}" class="btn btn-primary">Edit</a>
+            <a th:href="@{/admin/dashboard}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
