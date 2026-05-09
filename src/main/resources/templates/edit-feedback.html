@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Edit Feedback - JForce Feedback</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+    <link rel="stylesheet" th:href="@{/css/forms.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <span class="brand">JForce Feedback</span>
+    <div class="nav-links">
+        <a th:href="@{/feedback}">My Feedback</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Log Out</button>
+        </form>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-title">Edit Feedback</div>
+
+    <div class="card">
+        <form th:action="@{/feedback/edit/{id}(id=${feedback.id})}" method="post">
+            <div class="form-group">
+                <label for="content">Your Feedback</label>
+                <textarea id="content" name="content" class="form-control" required
+                          th:text="${feedback.content}"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a th:href="@{/feedback}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

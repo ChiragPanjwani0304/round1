@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin Dashboard - JForce Feedback</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+    <link rel="stylesheet" th:href="@{/css/forms.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+    <span class="brand">JForce Feedback — Admin</span>
+    <div class="nav-links">
+        <span sec:authentication="name"></span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Log Out</button>
+        </form>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+    <div class="page-title">Admin Feedback Dashboard</div>
+
+    <div th:if="${#lists.isEmpty(feedbackList)}" class="empty-state">
+        No feedback submitted yet.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(feedbackList)}" class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Feedback</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="fb : ${feedbackList}">
+                <td th:text="${fb.id}"></td>
+                <td th:text="${fb.user.username}"></td>
+                <td class="feedback-preview" th:text="${fb.content}"></td>
+                <td th:text="${fb.submittedDate}"></td>
+                <td>
+                    <div class="action-group">
+                        <a th:href="@{/admin/feedback/view/{id}(id=${fb.id})}" class="btn btn-secondary btn-sm">View</a>
+                        <a th:href="@{/admin/feedback/edit/{id}(id=${fb.id})}" class="btn btn-primary btn-sm">Edit</a>
+                        <form th:action="@{/admin/feedback/delete/{id}(id=${fb.id})}" method="post"
+                              onsubmit="return confirm('Delete this feedback?')">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
